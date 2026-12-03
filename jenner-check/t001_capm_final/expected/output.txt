@@ -1,0 +1,372 @@
+                                                Contents of dataset CAPM          17:35 Thursday, December 3, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.CAPM              Observations          60
+                          Member Type          DATA                   Variables             10
+                          Engine               PARQUET                Indexes               0
+                          Created              12/03/2026 17:35:03    Deleted Observations  0
+                          Last Modified        12/03/2026 17:35:03    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+ Filename           /tmp/work/r_0c09de65d17a44238a2ba26c217be18a/work/0caaad06-e597-45a1-b298-3dd6dd32c6af/capm.parquet
+ Release Created    1.5.134
+ Host Created       LINUX
+ Inode Number       2858008
+ Access Permission  rw-r--r--
+ File Size (bytes)  9893
+
+
+                                              Variables in Creation Order
+
+                                              #    Variable    Type    Len
+
+                                              1    date        Char      8
+                                              2    time        Char      8
+                                              3    mkt         Num       8
+                                              4    riskfree    Num       8
+                                              5    ge          Num       8
+                                              6    ibm         Num       8
+                                              7    ford        Num       8
+                                              8    msft        Num       8
+                                              9    dis         Num       8
+                                             10    xom         Num       8
+
+
+                                              Summary Statistics for CAPM         17:35 Thursday, December 3, 2026     2
+
+                                                  The MEANS Procedure
+
+ Variable          Mean        Median          Mode       Std Dev      Variance       Minimum       Maximum  N Miss   N
+ ----------------------------------------------------------------------------------------------------------------------
+ mkt         -0.0056750    -0.0060500    -0.0020000     0.0383067     0.0014674    -0.0887000     0.0826000       0  60
+ riskfree     0.0029667     0.0029000     0.0023000     0.0006553  4.2937853E-7     0.0020000     0.0040000       0  60
+ ge          -0.0010917     0.0098000     0.0394000     0.0530362     0.0028128    -0.1324000     0.1127000       0  60
+ ibm         -0.0069400    -0.0007000    -0.0593000     0.0563621     0.0031767    -0.1432000     0.1131000       0  60
+ ford        -0.0013450    -0.0078500             .     0.0614259     0.0037731    -0.1273000     0.1319000       0  60
+ msft        -0.0085683    -0.0044500    -0.1177000     0.0574135     0.0032963    -0.1216000     0.1206000       0  60
+ dis         -0.0061483    -0.0035500    -0.0981000     0.0510896     0.0026101    -0.1303000     0.1161000       0  60
+ xom         -0.0051583    -0.0100000     0.0388000     0.0396972     0.0015759    -0.1185000     0.0913000       0  60
+ ----------------------------------------------------------------------------------------------------------------------
+
+
+                                        Summary Statistics for new dataset capm2                                       3
+                                                                                  17:35 Thursday, December 3, 2026
+
+                                                  The MEANS Procedure
+
+ Variable  Label                            Mean        Median          Mode       Std Dev      Variance       Minimum
+ ---------------------------------------------------------------------------------------------------------------------
+ mkt                                  -0.0056750    -0.0060500    -0.0020000     0.0383067     0.0014674    -0.0887000
+ riskfree                              0.0029667     0.0029000     0.0023000     0.0006553  4.2937853E-7     0.0020000
+ ge                                   -0.0010917     0.0098000     0.0394000     0.0530362     0.0028128    -0.1324000
+ ibm                                  -0.0069400    -0.0007000    -0.0593000     0.0563621     0.0031767    -0.1432000
+ ford                                 -0.0013450    -0.0078500             .     0.0614259     0.0037731    -0.1273000
+ msft                                 -0.0085683    -0.0044500    -0.1177000     0.0574135     0.0032963    -0.1216000
+ dis                                  -0.0061483    -0.0035500    -0.0981000     0.0510896     0.0026101    -0.1303000
+ xom                                  -0.0051583    -0.0100000     0.0388000     0.0396972     0.0015759    -0.1185000
+ rp_mkt    Risk Premium for Market    -0.0086417    -0.0091500             .     0.0385257     0.0014842    -0.0916000
+ rp_ge     Risk Premium for GE        -0.0040583     0.0071500             .     0.0532020     0.0028305    -0.1356000
+ rp_ibm    Risk Premium for IBM       -0.0099067    -0.0032500             .     0.0565438     0.0031972    -0.1464000
+ rp_ford   Risk Premium for FORD      -0.0043117    -0.0100500    -0.0179000     0.0617015     0.0038071    -0.1313000
+ rp_msft   Risk Premium for MSFT      -0.0115350    -0.0070500             .     0.0575602     0.0033132    -0.1247000
+ rp_dis    Risk Premium for DIS       -0.0091150    -0.0060500             .     0.0513476     0.0026366    -0.1337000
+ rp_xom    Risk Premium for XOM       -0.0081250    -0.0131500    -0.0153000     0.0398396     0.0015872    -0.1208000
+ ---------------------------------------------------------------------------------------------------------------------
+
+                              Variable  Label                         Maximum  N Miss   N
+                              -----------------------------------------------------------
+                              mkt                                   0.0826000       0  60
+                              riskfree                              0.0040000       0  60
+                              ge                                    0.1127000       0  60
+                              ibm                                   0.1131000       0  60
+                              ford                                  0.1319000       0  60
+                              msft                                  0.1206000       0  60
+                              dis                                   0.1161000       0  60
+                              xom                                   0.0913000       0  60
+                              rp_mkt    Risk Premium for Market     0.0802000       0  60
+                              rp_ge     Risk Premium for GE         0.1106000       0  60
+                              rp_ibm    Risk Premium for IBM        0.1107000       0  60
+                              rp_ford   Risk Premium for FORD       0.1296000       0  60
+                              rp_msft   Risk Premium for MSFT       0.1181000       0  60
+                              rp_dis    Risk Premium for DIS        0.1140000       0  60
+                              rp_xom    Risk Premium for XOM        0.0888000       0  60
+                              -----------------------------------------------------------
+
+
+                                        Risk Premium (MSFT) x Risk Premium (Mkt)                                       4
+                                                                                  17:35 Thursday, December 3, 2026
+
+                        6  With Variables:  rp_ge    rp_ibm   rp_ford  rp_msft  rp_dis   rp_xom
+                        1       Variables:  rp_mkt
+
+
+                                                   Simple Statistics
+
+        Variable         N        Mean     Std Dev         Sum     Minimum     Maximum  Label
+
+        rp_ge           60    -0.00406     0.05320    -0.24350    -0.13560     0.11060  Risk Premium for GE
+        rp_ibm          60    -0.00991     0.05654    -0.59440    -0.14640     0.11070  Risk Premium for IBM
+        rp_ford         60    -0.00431     0.06170    -0.25870    -0.13130     0.12960  Risk Premium for FORD
+        rp_msft         60    -0.01154     0.05756    -0.69210    -0.12470     0.11810  Risk Premium for MSFT
+        rp_dis          60    -0.00912     0.05135    -0.54690    -0.13370     0.11400  Risk Premium for DIS
+        rp_xom          60    -0.00813     0.03984    -0.48750    -0.12080     0.08880  Risk Premium for XOM
+        rp_mkt          60    -0.00864     0.03853    -0.51850    -0.09160     0.08020  Risk Premium for Market
+
+
+                                        Pearson Correlation Coefficients, N = 60
+                                              Prob > |r| under H0: Rho=0
+
+                                                                       rp_mkt
+
+                                          rp_ge                       0.68731
+                                          Risk Premium for GE          <.0001
+
+                                          rp_ibm                      0.65185
+                                          Risk Premium for IBM         <.0001
+
+                                          rp_ford                     0.86157
+                                          Risk Premium for FORD        <.0001
+
+                                          rp_msft                     0.71267
+                                          Risk Premium for MSFT        <.0001
+
+                                          rp_dis                      0.70764
+                                          Risk Premium for DIS         <.0001
+
+                                          rp_xom                      0.39940
+                                          Risk Premium for XOM         0.0016
+
+                                          Linear regression to test model fit     17:35 Thursday, December 3, 2026     5
+
+
+                     Dependent Variable   rp_ge
+                                          Risk Premium for GE
+
+                    Ordinary Least Squares Estimates
+
+          SSE                 0.08810749    DFE                                       58
+          MSE                   0.001519    Root MSE                             0.03898
+          SBC                 -212.95122    AIC                               -217.13991
+          MAE                 0.03058008    AICC                              -216.92939
+          MAPE                171.483375    HQC                               -215.50149
+          Durbin-Watson           1.6077    Total R-Square                        0.4724
+
+                        Parameter Estimates
+
+                                              Standard              Approx
+          Variable        DF     Estimate        Error  t Value   Pr > |t|    Variable Label
+          ----------------------------------------------------------------------------------
+          Intercept        1     0.004144     0.005159     0.80     0.4251
+          rp_mkt           1       0.9491       0.1317     7.21     <.0001    Risk Premium for Market
+
+                     Linear Hypothesis Test
+
+          Test 1:  F=    0.1491  DF=1  Pr > F=  0.7008
+
+
+                                             Finding Alpha and Beta for GE        17:35 Thursday, December 3, 2026     6
+
+                                                     Model: MODEL1                                                      
+                                                 Dependent Variable: ge                                                 
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   0.07785   0.07785     51.25    <.0001
+                           Error                  58   0.08810   0.00152                    
+                           Corrected Total        59   0.16596                              
+
+                               Root MSE             0.03897    R-Square            0.4691
+                               Dependent Mean      -0.00109    Adj R-Sq            0.4600
+                               Coeff Var        -3570.17928
+
+                                                  Parameter Estimates                       
+
+                           Variable         DF  Estimate  Standard Error   t Value  Pr > |t|
+                           ---------  --------  --------  --------------  --------  --------
+                           Intercept         1   0.00429         0.00509      0.84    0.4026
+                           mkt               1   0.94829         0.13246      7.16    <.0001
+
+
+                                             Finding Alpha and Beta for IBM       17:35 Thursday, December 3, 2026     7
+
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: ibm                                                 
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   0.07895   0.07895     42.22    <.0001
+                           Error                  58   0.10847   0.00187                    
+                           Corrected Total        59   0.18742                              
+
+                               Root MSE             0.04325    R-Square            0.4213
+                               Dependent Mean      -0.00694    Adj R-Sq            0.4113
+                               Coeff Var         -623.13596
+
+                                                  Parameter Estimates                       
+
+                           Variable         DF  Estimate  Standard Error   t Value  Pr > |t|
+                           ---------  --------  --------  --------------  --------  --------
+                           Intercept         1  -0.00152         0.00564     -0.27    0.7886
+                           mkt               1   0.95496         0.14697      6.50    <.0001
+
+
+                                            Finding Alpha and Beta for FORD       17:35 Thursday, December 3, 2026     8
+
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: ford                                                
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   0.16449   0.16449    164.15    <.0001
+                           Error                  58   0.05812   0.00100                    
+                           Corrected Total        59   0.22262                              
+
+                               Root MSE             0.03166    R-Square            0.7389
+                               Dependent Mean      -0.00134    Adj R-Sq            0.7344
+                               Coeff Var        -2353.59167
+
+                                                  Parameter Estimates                       
+
+                           Variable         DF  Estimate  Standard Error   t Value  Pr > |t|
+                           ---------  --------  --------  --------------  --------  --------
+                           Intercept         1   0.00648         0.00413      1.57    0.1224
+                           mkt               1   1.37840         0.10759     12.81    <.0001
+
+
+                                          Finding Alpha and Beta for Microsoft    17:35 Thursday, December 3, 2026     9
+
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: msft                                                
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   0.09829   0.09829     59.27    <.0001
+                           Error                  58   0.09619   0.00166                    
+                           Corrected Total        59   0.19448                              
+
+                               Root MSE             0.04072    R-Square            0.5054
+                               Dependent Mean      -0.00857    Adj R-Sq            0.4969
+                               Coeff Var         -475.28828
+
+                                                  Parameter Estimates                       
+
+                           Variable         DF  Estimate  Standard Error   t Value  Pr > |t|
+                           ---------  --------  --------  --------------  --------  --------
+                           Intercept         1  -0.00252         0.00532     -0.47    0.6370
+                           mkt               1   1.06551         0.13841      7.70    <.0001
+
+
+                                           Finding Alpha and Beta for Disney      17:35 Thursday, December 3, 2026    10
+
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: dis                                                 
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   0.07638   0.07638     57.07    <.0001
+                           Error                  58   0.07762   0.00134                    
+                           Corrected Total        59   0.15400                              
+
+                               Root MSE             0.03658    R-Square            0.4959
+                               Dependent Mean      -0.00615    Adj R-Sq            0.4873
+                               Coeff Var         -595.01211
+
+                                                  Parameter Estimates                         
+
+                          Variable         DF     Estimate  Standard Error   t Value  Pr > |t|
+                          ---------  --------  -----------  --------------  --------  --------
+                          Intercept         1  -0.00081816         0.00478     -0.17    0.8646
+                          mkt               1      0.93924         0.12433      7.55    <.0001
+
+
+                                             Finding Alpha and Beta for XOM       17:35 Thursday, December 3, 2026    11
+
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: xom                                                 
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   0.01442   0.01442     10.65    0.0018
+                           Error                  58   0.07855   0.00135                    
+                           Corrected Total        59   0.09298                              
+
+                               Root MSE             0.03680    R-Square            0.1551
+                               Dependent Mean      -0.00516    Adj R-Sq            0.1406
+                               Coeff Var         -713.43786
+
+                                                  Parameter Estimates                       
+
+                           Variable         DF  Estimate  Standard Error   t Value  Pr > |t|
+                           ---------  --------  --------  --------------  --------  --------
+                           Intercept         1  -0.00284         0.00480     -0.59    0.5564
+                           mkt               1   0.40817         0.12507      3.26    0.0018
+
+
+                                 Creating new dataset capm3 to compute expected return                                12
+                                                                                  17:35 Thursday, December 3, 2026
+
+                                       Obs    Stock     Alpha     Beta     Error
+
+                                        1     GE        0.0010    0.98    0.0005
+                                        2     IBM       0.0020    0.85    0.0004
+                                        3     FORD     -0.0010    1.55    0.0007
+                                        4     MSFT      0.0030    1.18    0.0006
+                                        5     DIS       0.0005    1.02    0.0003
+                                        6     XOM       0.0015    0.45    0.0002
+
+
+                                            CAPM calculation for each stock       17:35 Thursday, December 3, 2026    13
+
+                                                                                 ER_
+                  Obs    Stock     Alpha     Beta     Error        ER        econometric    Annualized
+
+                   1     GE        0.0010    0.98    0.0005    .005321744     .006821744      0.08186
+                   2     IBM       0.0020    0.85    0.0004    .004928130     .007328130      0.08794
+                   3     FORD     -0.0010    1.55    0.0007    .007047590     .006747590      0.08097
+                   4     MSFT      0.0030    1.18    0.0006    .005927304     .009527304      0.11433
+                   5     DIS       0.0005    1.02    0.0003    .005442856     .006242856      0.07491
+                   6     XOM       0.0015    0.45    0.0002    .003717010     .005417010      0.06500
+

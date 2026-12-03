@@ -1,0 +1,1 @@
+{"bundle":"t001_capm_final","source_file":"CAPM_Final.sas","source_blob_sha":"50831da34bc4dd63b61d15e8326ddcb74184df54","source_commit":"803dc09a52a985caa4f0cb252fc87fbbf796c706","notes":"Full CAPM_Final.sas analysis; the two PROC IMPORT xls steps replaced by inline datalines samples (60 monthly rows; 6 stock rows), libname path dropped. All PROC steps unchanged."}
