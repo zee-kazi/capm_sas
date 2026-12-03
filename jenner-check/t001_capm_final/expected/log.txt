@@ -1,0 +1,269 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          *
+5          BAN210.ZAA - Predictive Analytics
+6          Zeeshaan Kazi
+7          Student ID: 103616215
+8
+9          Final Assessment
+10         Dataset: CAPM
+11         --------------------------------------------------------------------;
+12         /* sample data stands in for capm5.xls */
+13         data capm;
+14           input date $ time $ mkt riskfree ge ibm ford msft dis xom;
+15           datalines;
+76         ;
+77         run;
+NOTE: DATA WORK.CAPM
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set WORK.CAPM has 60 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+78
+79         title "Contents of dataset CAPM";
+80         proc contents data=capm varnum;
+81         run;
+NOTE: PROC CONTENTS data=WORK.CAPM
+
+82
+83         title "Summary Statistics for CAPM";
+84         proc means data=capm mean median mode std var min max nmiss n;
+85         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+86
+87
+88         *--------------------------------------------------------------------;
+89         *Data Cleaning;
+90
+91         data capm;
+92             set capm(drop= date time);
+93         run;
+NOTE: DATA WORK.CAPM
+
+
+NOTE: There were 60 observations read from the data set WORK.CAPM.
+NOTE: The data set WORK.CAPM has 60 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+94         *--------------------------------------------------------------------;
+95         *Model Validation;
+96
+97         *Creating new variables for risk premium of stocks and market portfolio;
+98
+99         data capm2;
+100           set capm;
+101              rp_mkt = mkt-riskfree;
+102              rp_ge = ge - riskfree;
+103              rp_ibm = ibm - riskfree;
+104              rp_ford = ford - riskfree;
+105              rp_msft = msft - riskfree;
+106              rp_dis = dis - riskfree;
+107              rp_xom = xom - riskfree;
+108              label rp_mkt='Risk Premium for Market'
+109                    rp_ge='Risk Premium for GE'
+110                    rp_ibm='Risk Premium for IBM'
+111                    rp_ford='Risk Premium for FORD'
+112                    rp_msft='Risk Premium for MSFT'
+113                    rp_dis='Risk Premium for DIS'
+114                    rp_xom='Risk Premium for XOM';
+115        run;
+NOTE: DATA WORK.CAPM2
+
+
+NOTE: There were 60 observations read from the data set WORK.CAPM.
+NOTE: The data set WORK.CAPM2 has 60 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+116
+117        title "Summary Statistics for new dataset capm2";
+118        proc means data=capm2 mean median mode std var min max nmiss n;
+119        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+120
+121
+122        *Plotting risk premiums;
+123        title "Risk Premium (GE) x Risk Premium (Mkt)";
+124        proc sgplot data=capm2;
+125          scatter x=rp_ge y=rp_mkt;
+126        run;
+NOTE: PROC SGPLOT data=WORK.CAPM2
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+127
+128        title "Risk Premium (MSFT) x Risk Premium (Mkt)";
+129        proc sgplot data=capm2;
+130          scatter x=rp_msft y=rp_mkt;
+131        run;
+NOTE: PROC SGPLOT data=WORK.CAPM2
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+132
+133        ods noproctitle;
+134        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+135        proc corr data=capm2 pearson plots=matrix;
+136           var rp_mkt;
+137           with rp_ge rp_ibm rp_ford rp_msft rp_dis rp_xom;
+138        run;
+NOTE: PROC CORR data=WORK.CAPM2
+
+NOTE: ODS plot written: ./ods_output/corr_matrixplot.svg
+139
+140        *Linear regression to test model fit;
+141        title "Linear regression to test model fit";
+142        proc autoreg data=capm2;
+143        model rp_ge= rp_mkt;
+144        test rp_mkt=1;
+145        run;
+NOTE: PROC AUTOREG data=WORK.CAPM2
+
+146
+147        *--------------------------------------------------------------------;
+148
+149        *Calculating Alpha and Beta for each stock;
+150
+151        title "Finding Alpha and Beta for GE";
+152        proc reg data=capm2;
+153        model ge=mkt;
+154        run;
+155
+156        title "Finding Alpha and Beta for IBM";
+157        proc reg data=capm2;
+NOTE: PROC REG data=WORK.CAPM2
+
+NOTE: PROC REG: processed 1 job(s) in batch
+158        model ibm=mkt;
+159        run;
+160
+161        title "Finding Alpha and Beta for FORD";
+162        proc reg data=capm2;
+NOTE: PROC REG data=WORK.CAPM2
+
+NOTE: PROC REG: processed 1 job(s) in batch
+163        model ford=mkt;
+164        run;
+165
+166        title "Finding Alpha and Beta for Microsoft";
+167        proc reg data=capm2;
+NOTE: PROC REG data=WORK.CAPM2
+
+NOTE: PROC REG: processed 1 job(s) in batch
+168        model msft=mkt;
+169        run;
+170
+171        title "Finding Alpha and Beta for Disney";
+172        proc reg data=capm2;
+NOTE: PROC REG data=WORK.CAPM2
+
+NOTE: PROC REG: processed 1 job(s) in batch
+173        model dis=mkt;
+174        run;
+175
+176        title "Finding Alpha and Beta for XOM";
+177        proc reg data=capm2;
+NOTE: PROC REG data=WORK.CAPM2
+
+NOTE: PROC REG: processed 1 job(s) in batch
+178        model xom=mkt;
+179        run;
+180
+181        *Calculating CAPM for each stock;
+182
+183        /* sample data stands in for capm3.xls */
+184        data capm3;
+NOTE: PROC REG data=WORK.CAPM2
+
+NOTE: PROC REG: processed 1 job(s) in batch
+185          input Stock $ Alpha Beta Error;
+186          datalines;
+193        ;
+194        run;
+NOTE: DATA WORK.CAPM3
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set WORK.CAPM3 has 6 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+195
+196        title "Creating new dataset capm3 to compute expected return";
+197        proc print data=capm3;
+198        run;
+NOTE: PROC PRINT data=WORK.CAPM3
+
+NOTE: PROC PRINT completed: 6 observations printed, 4 variables
+
+NOTE: There were 6 observations read from the data set WORK.CAPM3.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+199
+200        data capm3;
+201          set capm3;
+202          ER=Beta*(0.0053823-0.0023545)+0.0023545;
+203          ER_econometric=Alpha+Error+(Beta*(0.0053823-0.0023545)+0.0023545);
+204        run;
+NOTE: DATA WORK.CAPM3
+
+
+NOTE: There were 6 observations read from the data set WORK.CAPM3.
+NOTE: The data set WORK.CAPM3 has 6 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+205
+206        data capm3;
+207          set capm3;
+208          Annualized=ER_econometric*12;
+209        run;
+NOTE: DATA WORK.CAPM3
+
+
+NOTE: There were 6 observations read from the data set WORK.CAPM3.
+NOTE: The data set WORK.CAPM3 has 6 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+210
+211        title "CAPM calculation for each stock";
+212        proc print data=capm3;
+213        run;
+NOTE: PROC PRINT data=WORK.CAPM3
+
+NOTE: PROC PRINT completed: 6 observations printed, 7 variables
+
+NOTE: There were 6 observations read from the data set WORK.CAPM3.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+214
+215        *--------------------------------------------------------------------;
+216        *END. THANK YOU;
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg
+NOTE: ODS plot written: ./ods_output/reg_fitplot.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics1.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals1.svg
+NOTE: ODS plot written: ./ods_output/reg_fitplot1.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics2.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals2.svg
+NOTE: ODS plot written: ./ods_output/reg_fitplot2.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics3.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals3.svg
+NOTE: ODS plot written: ./ods_output/reg_fitplot3.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics4.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals4.svg
+NOTE: ODS plot written: ./ods_output/reg_fitplot4.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics5.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals5.svg
+NOTE: ODS plot written: ./ods_output/reg_fitplot5.svg
